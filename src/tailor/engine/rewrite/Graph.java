@@ -103,6 +103,40 @@ public class Graph {
 		edgeLabels.remove(edgeKey(a, b));
 	}
 
+	/**
+	 * Removes a vertex and its incident edges, re-indexing every vertex after it
+	 * down by one so that vertex indices stay dense (0-based, contiguous).
+	 *
+	 * @param vertex the vertex to remove
+	 */
+	public void removeVertex(int vertex) {
+		checkVertex(vertex);
+		for (int neighbor : new ArrayList<>(adjacency.get(vertex))) {
+			removeEdge(vertex, neighbor);
+		}
+		vertexLabels.remove(vertex);
+		adjacency.remove(vertex);
+		for (Set<Integer> adj : adjacency) {
+			Set<Integer> shifted = new LinkedHashSet<>();
+			for (int neighbor : adj) {
+				shifted.add(neighbor > vertex ? neighbor - 1 : neighbor);
+			}
+			adj.clear();
+			adj.addAll(shifted);
+		}
+		Map<String, String> shiftedLabels = new HashMap<>();
+		for (Entry<String, String> entry : edgeLabels.entrySet()) {
+			String[] parts = entry.getKey().split(":");
+			int a = Integer.parseInt(parts[0]);
+			int b = Integer.parseInt(parts[1]);
+			int shiftedA = a > vertex ? a - 1 : a;
+			int shiftedB = b > vertex ? b - 1 : b;
+			shiftedLabels.put(edgeKey(shiftedA, shiftedB), entry.getValue());
+		}
+		edgeLabels.clear();
+		edgeLabels.putAll(shiftedLabels);
+	}
+
 	public String edgeLabel(int a, int b) {
 		return edgeLabels.get(edgeKey(a, b));
 	}
