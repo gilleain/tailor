@@ -121,4 +121,8 @@ public class Graph {
 	private static String edgeKey(int a, int b) {
 		return a < b ? (a + ":" + b) : (b + ":" + a);
 	}
+
+	public int edgeCount() {
+		return edgeLabels.size();
+	}
 }

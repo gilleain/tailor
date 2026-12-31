@@ -21,6 +21,28 @@ public class TestRuleApplicator {
 		
 		// Then
 		assertEquals(3, appliedGraph.vertexCount());
+		assertEquals(3, appliedGraph.edgeCount());
+	}
+	
+	@Test
+	public void testAddVertexRuleToSquare() {
+		// Given
+		Rule addVertex = new AddVertexRule();
+		Graph targetGraph = new Graph();
+		targetGraph.addVertices(4);
+		targetGraph.addEdge(0, 1);
+		targetGraph.addEdge(0, 3);
+		targetGraph.addEdge(1, 2);
+		targetGraph.addEdge(2, 3);
+		Match match = Match.create().map(0, 1).map(1, 2).toMatch();
+		
+		// When
+		RuleApplicator ruleApplicator = new RuleApplicator();
+		Graph appliedGraph = ruleApplicator.apply(addVertex, match, targetGraph);
+		
+		// Then
+		assertEquals(5, appliedGraph.vertexCount());
+		assertEquals(6, appliedGraph.edgeCount());
 	}
 
 }
