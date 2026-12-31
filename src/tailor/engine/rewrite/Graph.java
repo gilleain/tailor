@@ -3,9 +3,11 @@ package tailor.engine.rewrite;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Map.Entry;
 import java.util.Set;
 
 /**
@@ -29,7 +31,15 @@ public class Graph {
 	}
 	
 	public Graph(Graph targetGraph) {
-		// TODO Auto-generated constructor stub
+		for (String vertexLabel : targetGraph.vertexLabels) {
+			vertexLabels.add(vertexLabel);
+		}
+		for (Set<Integer> adj : targetGraph.adjacency) {
+			adjacency.add(new HashSet<Integer>(adj));
+		}
+		for (Entry<String, String> entry : targetGraph.edgeLabels.entrySet()) {
+			edgeLabels.put(entry.getKey(), entry.getValue());
+		}
 	}
 
 	public int size() {
@@ -45,6 +55,12 @@ public class Graph {
 
 	public int addVertex() {
 		return addVertex(null);
+	}
+	
+	public void addVertices(int count) {
+		for (int index = 0; index < count; index++) {
+			addVertex(null);
+		}
 	}
 
 	public void addEdge(int a, int b) {

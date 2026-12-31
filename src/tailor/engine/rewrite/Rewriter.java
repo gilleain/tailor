@@ -52,6 +52,6 @@ public class Rewriter {
 	}
 
 	private Optional<Match> matchRule(Rule rule, Graph graph) {
-		return new VF2Matcher(rule.getLGraph(), graph).matchFirst();
+		return new VF2Matcher(rule.getPatternGraph(), graph).matchFirst();
 	}
 }

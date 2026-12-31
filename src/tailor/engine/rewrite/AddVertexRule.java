@@ -12,6 +12,7 @@ public class AddVertexRule implements Rule {
 
 	private Graph makeLGraph() {
 		Graph graph = new Graph();
+		graph.addVertices(2);
 		graph.addEdge(0, 1);	// single unlabelled edge
 		return graph;
 	}
@@ -21,6 +22,7 @@ public class AddVertexRule implements Rule {
 
 	private Graph makeRGraph() {
 		Graph graph = new Graph();
+		graph.addVertices(3);
 		graph.addEdge(0, 1);
 		graph.addEdge(0, 2);
 		graph.addEdge(1, 2);
@@ -59,13 +61,13 @@ public class AddVertexRule implements Rule {
 
 
 	@Override
-	public Graph getLGraph() {
+	public Graph getPatternGraph() {
 		return lGraph;
 	}
 
 
 	@Override
-	public Graph getIGraph() {
+	public Graph getInterfaceGraph() {
 		return iGraph;
 	}
 

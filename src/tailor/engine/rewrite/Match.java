@@ -1,6 +1,7 @@
 package tailor.engine.rewrite;
 
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
@@ -9,12 +10,36 @@ import java.util.Map;
  * the rule vertices to the graph.
  */
 public class Match {
+	
+	public static class MatchBuilder {
+		
+		private final Map<Integer, Integer> map;
+		
+		private MatchBuilder() {
+			this.map = new HashMap<>();
+		}
+		
+		public MatchBuilder map(int key, int value) {
+			this.map.put(key, value);
+			return this;
+		}
+		
+		public Match toMatch() {
+			return new Match(this.map);
+		}
+	}
+	
+	public static MatchBuilder create() {
+		return new MatchBuilder();
+	}
 
 	private final Map<Integer, Integer> mapping;
 
 	public Match(Map<Integer, Integer> mapping) {
 		this.mapping = Collections.unmodifiableMap(new LinkedHashMap<>(mapping));
 	}
+	
+	
 
 	/**
 	 * The size of the match, which is just the number of

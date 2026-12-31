@@ -18,7 +18,7 @@ public interface Rule {
 	/**
 	 * @return the pattern graph that this rule looks for in the target graph.
 	 */
-	public Graph getLGraph();
+	public Graph getPatternGraph();
 
-	public Graph getIGraph();
+	public Graph getInterfaceGraph();
 }
