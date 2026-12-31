@@ -95,6 +95,14 @@ public class Graph {
 		return adjacency.get(a).contains(b);
 	}
 
+	public void removeEdge(int a, int b) {
+		checkVertex(a);
+		checkVertex(b);
+		adjacency.get(a).remove(b);
+		adjacency.get(b).remove(a);
+		edgeLabels.remove(edgeKey(a, b));
+	}
+
 	public String edgeLabel(int a, int b) {
 		return edgeLabels.get(edgeKey(a, b));
 	}

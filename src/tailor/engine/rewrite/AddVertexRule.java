@@ -71,4 +71,19 @@ public class AddVertexRule implements Rule {
 		return iGraph;
 	}
 
+	@Override
+	public Graph getReplacementGraph() {
+		return rGraph;
+	}
+
+	@Override
+	public Match getInversePhiL() {
+		return inversePhiL;
+	}
+
+	@Override
+	public Match getPhiR() {
+		return phiR;
+	}
+
 }
